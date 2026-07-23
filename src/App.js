@@ -1,43 +1,63 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
+
+const TEXT = {
+  es: {
+    hint: 'Coloca fichas para construir tu historia',
+    reiniciar: 'Reiniciar',
+    basurero: '🗑️ basurero',
+    zoom: 'ZOOM',
+    modes: ['libre', 'guiado', 'qué pasaría si', 'contrarreloj'],
+    categories: ['accion', 'sitio', 'actores'],
+  },
+  en: {
+    hint: 'Place cards to build your story',
+    reiniciar: 'Reset',
+    basurero: '🗑️ trash',
+    zoom: 'ZOOM',
+    modes: ['free', 'guided', 'what if', 'countdown'],
+    categories: ['action', 'site', 'actors'],
+  },
+};
+
 const CARDS = {
   accion: [
-    { id: 'a0', label: '', color: '#c12e1e98', blank: true },
-    { id: 'a1', label: 'Cultivar Nativas', color: '#992316e1' },
-    { id: 'a2', label: 'Crear Arte', color: '#992316e1' },
-    { id: 'a3', label: 'Educar', color: '#992316e1' },
-    { id: 'a4', label: 'Contaminar', color: '#992316e1' },
-    { id: 'a5', label: 'Restaurar', color: '#992316e1' },
-    { id: 'a6', label: 'Urbanizar', color: '#992316e1' },
+    { id: 'a0', label: { es: '', en: '' }, color: '#c12e1e98', blank: true },
+    { id: 'a1', label: { es: 'Cultivar Nativas', en: 'Grow Native Plants' }, color: '#992316e1' },
+    { id: 'a2', label: { es: 'Crear Arte', en: 'Create Art' }, color: '#992316e1' },
+    { id: 'a3', label: { es: 'Educar', en: 'Educate' }, color: '#992316e1' },
+    { id: 'a4', label: { es: 'Contaminar', en: 'Pollute' }, color: '#992316e1' },
+    { id: 'a5', label: { es: 'Restaurar', en: 'Restore' }, color: '#992316e1' },
+    { id: 'a6', label: { es: 'Urbanizar', en: 'Urbanize' }, color: '#992316e1' },
   ],
   sitio: [
-    { id: 's0', label: '', color: '#0b5310ec', blank: true },
-    { id: 's1', label: 'Humedal', color: '#0b5310' },
-    { id: 's2', label: 'Bosque Altoandino', color: '#0b5310' },
-    { id: 's3', label: 'Páramo', color: '#0b5310' },
-    { id: 's4', label: 'Zonas Secas', color: '#0b5310' },
-    { id: 's5', label: 'Sabana', color: '#0b5310' },
-    { id: 's6', label: 'Parque', color: '#6ec912a6' },
-    { id: 's7', label: 'Plaza', color: '#6ec912a6' },
-    { id: 's8', label: 'Zona Natural', color: '#6ec912a6' },
+    { id: 's0', label: { es: '', en: '' }, color: '#0b5310ec', blank: true },
+    { id: 's1', label: { es: 'Humedal', en: 'Wetland' }, color: '#0b5310' },
+    { id: 's2', label: { es: 'Bosque Altoandino', en: 'Highland Forest' }, color: '#0b5310' },
+    { id: 's3', label: { es: 'Páramo', en: 'Páramo' }, color: '#0b5310' },
+    { id: 's4', label: { es: 'Zonas Secas', en: 'Dry Zones' }, color: '#0b5310' },
+    { id: 's5', label: { es: 'Sabana', en: 'Savanna' }, color: '#0b5310' },
+    { id: 's6', label: { es: 'Parque', en: 'Park' }, color: '#6ec912a6' },
+    { id: 's7', label: { es: 'Plaza', en: 'Plaza' }, color: '#6ec912a6' },
+    { id: 's8', label: { es: 'Zona Natural', en: 'Natural Zone' }, color: '#6ec912a6' },
   ],
   actores: [
-    { id: 'ac0', label: '', color: '#280542b7', blank: true },
-    { id: 'ac1', label: 'Líder Comunitario', color: '#2d054ad6' },
-    { id: 'ac2', label: 'Líder Institucional', color: '#2d054ad6' },
-    { id: 'ac3', label: 'Activista', color: '#2d054ad6' },
-    { id: 'ac4', label: 'Educador', color: '#2d054ad6' },
-    { id: 'ac5', label: 'Estudiante', color: '#2d054ad6' },
-    { id: 'ac6', label: 'Empresario/a', color: '#2d054ad6' },
-    { id: 'ac7', label: 'Niño Primera Infancia', color: '#2d054ad6' },
-    { id: 'ac8', label: 'Adulto Mayor', color: '#2d054ad6' },
-    { id: 'n1', label: 'Fauna', color: '#6A0DAD' },
-    { id: 'n2', label: 'Flora', color: '#6A0DAD' },
-    { id: 'n3', label: 'Fungi', color: '#6A0DAD' },
+    { id: 'ac0', label: { es: '', en: '' }, color: '#280542b7', blank: true },
+    { id: 'ac1', label: { es: 'Líder Comunitario', en: 'Community Leader' }, color: '#2d054ad6' },
+    { id: 'ac2', label: { es: 'Líder Institucional', en: 'Institutional Leader' }, color: '#2d054ad6' },
+    { id: 'ac3', label: { es: 'Activista', en: 'Activist' }, color: '#2d054ad6' },
+    { id: 'ac4', label: { es: 'Educador', en: 'Educator' }, color: '#2d054ad6' },
+    { id: 'ac5', label: { es: 'Estudiante', en: 'Student' }, color: '#2d054ad6' },
+    { id: 'ac6', label: { es: 'Empresario/a', en: 'Business Owner' }, color: '#2d054ad6' },
+    { id: 'ac7', label: { es: 'Niño Primera Infancia', en: 'Young Child' }, color: '#2d054ad6' },
+    { id: 'ac8', label: { es: 'Adulto Mayor', en: 'Elder' }, color: '#2d054ad6' },
+    { id: 'n1', label: { es: 'Fauna', en: 'Fauna' }, color: '#6A0DAD' },
+    { id: 'n2', label: { es: 'Flora', en: 'Flora' }, color: '#6A0DAD' },
+    { id: 'n3', label: { es: 'Fungi', en: 'Fungi' }, color: '#6A0DAD' },
   ],
 };
 
-function HexShape({ card, size = 50, opacity = 1 }) {
+function HexShape({ card, size = 50, opacity = 1, lang = 'es'}) {
   const r = size;
   const cx = r;
   const cy = r;
@@ -46,15 +66,17 @@ function HexShape({ card, size = 50, opacity = 1 }) {
     return `${cx + r * Math.cos(angle)},${cy + r * Math.sin(angle)}`;
   }).join(' ');
 
+  const label = typeof card.label === 'object' ? (card.label[lang] || '') : (card.label || '');
+
   return (
     <svg width={r * 2} height={r * 2} viewBox={`0 0 ${r * 2} ${r * 2}`} style={{ display: 'block', opacity }}>
       <polygon points={points} fill={card.color} stroke={(card.blank || card.custom) ? '#e2b96f' : 'white'} strokeWidth={(card.blank || card.custom) ? '2' : '1.5'} strokeOpacity={(card.blank || card.custom) ? '1' : '0.3'} />
       {card.blank && !card.editing && (
         <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle" fill="#e2b96f" fontSize="20" fontFamily="Segoe UI, sans-serif">+</text>
       )}
-      {!card.blank && card.label && card.label.length > 0 && (
+      {!card.blank && label.length > 0 && (
         <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize="9" fontFamily="Segoe UI, sans-serif" fontWeight="600">
-          {card.label.split(' ').map((word, i, arr) => (
+          {label.split(' ').map((word, i, arr) => (
             <tspan key={i} x={cx} dy={i === 0 ? `${-(arr.length - 1) * 6}` : '13'}>{word}</tspan>
           ))}
         </text>
@@ -76,6 +98,7 @@ function App() {
   const [isPanning, setIsPanning] = useState(false);
   const [panStart, setPanStart] = useState({ x: 0, y: 0 });
   const canvasRef = React.useRef(null);
+  const [lang, setLang] = useState('es');
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -132,7 +155,7 @@ function App() {
           zIndex: 1000,
           opacity: 0.75,
         }}>
-          <HexShape card={selectedCard} />
+          <HexShape card={selectedCard} lang={lang} />
         </div>
       )}
 
@@ -140,7 +163,7 @@ function App() {
       <div className="top-bar">
         <span className="game-title">Teje tu Historia</span>
         <div className="mode-buttons">
-          {['libre', 'guiado', 'qué pasaría si', 'contrarreloj'].map(mode => (
+          {TEXT[lang].modes.map(mode => (
             <button
               key={mode}
               className={`mode-btn ${activeMode === mode ? 'active' : ''}`}
@@ -150,15 +173,23 @@ function App() {
             </button>
           ))}
         </div>
-        {placedCards.length > 0 && (
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <button
-            className="trash-btn"
-            onClick={() => setPlacedCards([])}
-            title="Limpiar canvas"
+            className="lang-btn"
+            onClick={() => setLang(prev => prev === 'es' ? 'en' : 'es')}
           >
-            Reiniciar
+            {lang === 'es' ? '🌐 ES' : '🌐 EN'}
           </button>
-        )}
+          {placedCards.length > 0 && (
+            <button
+              className="trash-btn"
+              onClick={() => setPlacedCards([])}
+            >
+              {TEXT[lang].reiniciar}
+            </button>
+          )}
+        </div>
       </div>
 
       {/* MAIN CANVAS */}
@@ -199,7 +230,7 @@ function App() {
         }}
       >
         {placedCards.length === 0 && !selectedCard && (
-          <p className="canvas-hint">Coloca fichas para construir tu historia</p>
+          <p className="canvas-hint">{TEXT[lang].hint}</p>
         )}
         
         <div
@@ -222,11 +253,11 @@ function App() {
             if (selectedCard) setSelectedCard(null);
           }}
         >
-          🗑️ basurero
+          {TEXT[lang].basurero}
         </div>
 
         <div className="zoom-slider">
-          <span className="zoom-label">ZOOM</span>
+          <span className="zoom-label">{TEXT[lang].zoom}</span>
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
             <input
               type="range"
@@ -294,15 +325,15 @@ function App() {
             }}
           >
             {editingUid === card.uid ? (
-              <div style={{ position: 'relative', width: 100, height: 100 }}>
-                <HexShape card={card} />
+              <div style={{ position: 'relative', width: 100, height: 100, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <HexShape card={card} lang={lang} />
                 <input
                   autoFocus
                   onFocus={(e) => e.target.select()}
-                  value={card.label}
+                  value={typeof card.label === 'object' ? card.label[lang] || '' : card.label || ''}
                   onChange={(e) => {
                     setPlacedCards(prev => prev.map(c =>
-                      c.uid === card.uid ? { ...c, label: e.target.value } : c
+                      c.uid === card.uid ? { ...c, label: { es: e.target.value, en: e.target.value } } : c
                     ));
                   }}
                   style={{
@@ -322,7 +353,7 @@ function App() {
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       setPlacedCards(prev => prev.map(c =>
-                        c.uid === card.uid ? { ...c, label: e.target.value, blank: false, custom: true, editing: false } : c
+                        c.uid === card.uid ? ({ ...c, label: { es: e.target.value, en: e.target.value }, blank: false, custom: true, editing: false }) : c
                       ));
                       setEditingUid(null);
                     }
@@ -330,7 +361,7 @@ function App() {
                   }}
                   onBlur={(e) => {
                     setPlacedCards(prev => prev.map(c =>
-                      c.uid === card.uid ? { ...c, label: e.target.value, blank: false, custom: true, editing: false } : c
+                      c.uid === card.uid ? ({ ...c, label: { es: e.target.value, en: e.target.value }, blank: false, custom: true, editing: false }) : c
                     ));
                     setEditingUid(null);
                   }}
@@ -338,7 +369,7 @@ function App() {
                 />
               </div>
             ) : (
-              <HexShape card={card} />
+              <HexShape card={card} lang={lang} />
             )}
           </div>
         ))}
@@ -349,11 +380,11 @@ function App() {
       {/* BOTTOM STRIP */}
       <div className="bottom-panel">
         <div className="category-buttons">
-          {['accion', 'sitio', 'actores'].map(cat => (
+          {TEXT[lang].categories.map((cat, i) => (
             <button
               key={cat}
-              className={`cat-btn ${activeCategory === cat ? 'active' : ''}`}
-              onClick={() => setActiveCategory(cat)}
+              className={`cat-btn ${activeCategory === ['accion', 'sitio', 'actores'][i] ? 'active' : ''}`}
+              onClick={() => setActiveCategory(['accion', 'sitio', 'actores'][i])}
             >
               {cat}
             </button>
@@ -371,7 +402,7 @@ function App() {
                 borderRadius: '4px',
               }}
             >
-              <HexShape card={card} />
+              <HexShape card={card} lang={lang} />
             </div>
           ))}
         </div>

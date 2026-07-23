@@ -211,3 +211,18 @@ body {
   color: #ffffff60;
 }
 
+.lang-btn {
+  background: transparent;
+  border: 1px solid #ffffff40;
+  color: #ffffff80;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.lang-btn:hover {
+  border-color: #e2b96f;
+  color: #e2b96f;
+}

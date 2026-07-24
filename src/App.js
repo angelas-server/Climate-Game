@@ -132,15 +132,6 @@ function App() {
     return { x: snappedX, y: snappedY };
   };
 
-  const handleCanvasClick = (e) => {
-    if (!selectedCard) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const rawX = e.clientX - rect.left - 50;
-    const rawY = e.clientY - rect.top - 50;
-    const { x, y } = snapToGrid(rawX, rawY);
-    setPlacedCards(prev => [...prev, { ...selectedCard, x, y, uid: Date.now() }]);
-    setSelectedCard(null);
-  };
 
   return (
     <div className="game-container" style={{ cursor: selectedCard ? 'none' : 'default' }}>
